@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Products - VRTX</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Londrina+Outline&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header class="sticky-bg">
+      <nav>
+        <div class="nav-links">
+          <i class="fa fa-bars" onclick="toggleMenu()"></i>
+          <a href="../index.html" class="hero-link">VRTX</a>
+
+          <div id="nav-links-sub">
+            <ul>
+              <li><a href="index.html">home</a></li>
+              <li><a href="index.html#about-us">about</a></li>
+              <li><a href="products.html">products</a></li>
+              <li><a href="index.html#contact">contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Products Section -->
+    <section id="our-products">
+      <div class="products-scroll-container">
+        <div class="products-grid-wrapper reveal">
+          <div class="products-grid-container">
+            <div class="grid-item">
+              <img src="assets/pic1.jpg" alt="" />
+              <p>A</p>
+            </div>
+            <div class="grid-item">
+              <p>B</p>
+            </div>
+            <div class="grid-item">
+              <p>C</p>
+            </div>
+            <!-- Add more products if needed -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <section id="footer-section">
+      <div class="footer-row">
+        <div class="footer-nav-links">
+          <ul>
+            <li><a href="index.html">home</a></li>
+            <li><a href="index.html#about-us">about</a></li>
+            <li><a href="products.html">products</a></li>
+            <li><a href="index.html#contact">contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- JavaScript for Toggle Menu -->
+    <script type="text/javascript">
+      // JavaScript code for toggleMenu
+      function toggleMenu() {
+        var x = document.getElementById("nav-links-sub");
+        if (x.style.left != "0px") {
+          x.style.left = "0px";
+          document.body.style.overflowY = "hidden";
+        } else {
+          x.style.left = "-200px";
+          document.body.style.overflowY = "visible";
+        }
+      }
+
+      // JavaScript for Reveal Animation
+      window.addEventListener("scroll", reveal);
+      window.addEventListener("load", reveal);
+      {
+        setTimeout(reveal, 100); // Delay the reveal by 100ms
+      }
+
+      function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+
+        for (var i = 0; i < reveals.length; i++) {
+          var windowheight = window.innerHeight;
+          var revealtop = reveals[i].getBoundingClientRect().top;
+          var revealpoint = 150;
+
+          if (revealtop < windowheight - revealpoint) {
+            reveals[i].classList.add("active");
+          } else {
+            reveals[i].classList.remove("active");
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
